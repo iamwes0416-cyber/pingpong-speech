@@ -169,13 +169,27 @@ body.noend .w.has{border-bottom:0}
 .stHard{text-align:center;margin-top:8px;font-size:.88rem;color:#7a5a00}
 .stHard button{padding:3px 10px;margin:2px;background:#fff1c9;font-weight:700;font-size:.9rem}
 header p{font-size:.8rem}
+.stEd{display:none;flex-direction:column;gap:4px;background:#fff8e1;border:2px solid #f3a712;border-radius:12px;padding:8px 10px;text-align:left}
+.stEd.show{display:flex}
+.stEd .eh{font-size:.82rem;font-weight:800;color:#b5401c}
+.stEd .er{font-size:1.05rem;font-weight:700;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.stEd .er button{padding:3px 10px;background:#fff;font-size:.85rem;font-weight:700;border:1px solid #e6d7b0}
+.edT{color:#1f6fd1;background:#e3efff;border-radius:4px;padding:0 2px;font-weight:800}
+.edD{color:#1d8a4a;background:#e2f6ea;border-radius:4px;padding:0 2px;font-weight:800}
+.edI{color:#d4590b;background:#ffecdc;border-radius:4px;padding:0 2px;font-weight:800}
+.edS{color:#8a3ffc;background:#f0e8ff;border-radius:4px;padding:0 2px;font-weight:800}
+.edV{color:#c2185b;background:#fde4ee;border-radius:4px;padding:0 2px;font-weight:800}
+.stEd .er{justify-content:space-between}
+.stEd .ew{font-size:1.15rem;min-width:5.5em}
+.stEd .et{flex:1;font-size:.95rem;font-weight:700;color:#333}
+.stEd .er button{font-size:1rem}
 </style>
 </head>
 <body class="noend nocue">
 <header>
   <h1>🏓 My Table Tennis Dream</h1>
-  <p>練習順序：① 聽熟 → ② 一句一句跟念錄音 → ③ 練難念的字 → ④ 計時上台</p>
-  <div class="tabs"><button id="tabScript" class="on">① 聽全文</button><button id="tabStep">② 逐句練</button><button id="tabDrill">③ 咬字</button><button id="tabStage">④ 上台</button></div>
+  <p>練習順序：① 聽熟 → ② 一句一句跟著念 → ③ 計時上台</p>
+  <div class="tabs"><button id="tabScript" class="on">① 聽全文</button><button id="tabStep">② 逐句練</button><button id="tabDrill" style="display:none">咬字</button><button id="tabStage">③ 上台</button></div>
 </header>
 
 <div class="player">
@@ -212,15 +226,14 @@ header p{font-size:.8rem}
 <section id="stepView" class="view" style="display:none">
   <div class="stTop"><span id="stPos">第 1 / 43 句</span><span id="stStars">⭐ 0 / 43</span>
     <label class="slowsw"><input type="checkbox" id="stSlow"> 🐢 慢速</label></div>
-  <div class="stCard"><div id="stSec" class="stSec"></div><div id="stEn" class="stEn"></div><div id="stZh" class="stZh"></div>
+  <div class="stCard"><div id="stSec" class="stSec"></div><div id="stEn" class="stEn"></div><div id="stEd" class="stEd"></div><div id="stZh" class="stZh"></div>
     <button id="stStar" class="stStar">☆ 這句練好了</button></div>
   <div class="stBtns">
     <button id="st1" class="b1">① 聽原音</button>
     <button id="st2" class="b2">② 錄我的</button>
     <button id="st3" class="b3" disabled>③ 聽我的</button>
   </div>
-  <div id="stHard" class="stHard"></div>
-  <div id="stMsg" class="stMsg">先聽原音，再錄自己念一次，然後比比看。</div>
+    <div id="stMsg" class="stMsg">先聽原音，再錄自己念一次，然後比比看。</div>
   <div class="stNav"><button id="stPrev">◀ 上一句</button><button id="stNext">下一句 ▶</button></div>
 </section>
 
@@ -596,8 +609,10 @@ document.getElementById("tcue").onchange=e=>document.body.classList.toggle("nocu
 const DRILL=[
  {t:"1. 尾音不要吞掉",how:"最後一個音要念出來，先念得誇張一點：los-T、bi-G、wor-LD。",
   groups:[["",[["los","t"],["bi","g"],["worl","d"],["swea","t"]]]]},
- {t:"2. -ed 結尾",how:"missed、laughed 結尾是輕輕的 /t/（不是「得」）；wanted、excited 要多一拍「依得」。",
-  groups:[["",[["miss","ed"],["laugh","ed"],["practic","ed"],["want","ed"],["excit","ed"]]]]},
+ {t:"2. -ed 結尾（講稿裡全部 10 個）",how:"照標示念，最後的音一定要念出來，不能吞掉。",
+  groups:[["念 /t/　輕輕的「特」",[["miss","ed"],["laugh","ed"],["practic","ed"],["wip","ed"]]],
+          ["念 /d/　輕輕的「得」",[["join","ed"],["play","ed"],["mov","ed"],["tir","ed"]]],
+          ["念 /ɪd/　多一拍「依得」",[["want","ed"],["excit","ed"]]]]},
  {t:"3. -s 結尾",how:"says 念 /sɛz/，不是 say-s；legs、balls 結尾是震動的 /z/。",
   groups:[["",[["say","s"],["leg","s"],["ball","s"],["teammate","s"]]]]},
  {t:"4. th",how:"舌頭輕放在上下牙齒中間吐氣，不要念成 sank you、dat's。",
@@ -665,6 +680,32 @@ function showTab(v){
 }
 for(const k in VIEWS)document.getElementById(VIEWS[k]).onclick=()=>showTab(k);
 
+
+// 小朋友看得懂的發音提醒： [優先順序, 顏色class, 標色起, 標色迄, 提醒]
+const KH={
+ ed_t:"最後念輕輕的「ㄊ」，不要吞掉", ed_d:"最後念輕輕的「ㄉ」，不要吞掉", ed_id:"最後多念一拍「ㄧㄉ」",
+ s:"最後要有「ㄙ」的聲音", z:"最後要有「ㄗ」的聲音（喉嚨會震動）",
+ th:"舌頭伸出來一點點，夾在牙齒中間", v:"上面牙齒輕咬下嘴唇，嘴唇會麻麻的",
+ tail:"最後的音要念出來，不要吞掉"
+};
+const STRESS={champion:[0,4],uniform:[0,1],olympics:[1,4],teammates:[0,4],favorite:[0,2],together:[2,4],believe:[2,7],practice:[0,4],practiced:[0,4],everyone:[0,2],listening:[0,3],excited:[2,4]};
+const TAIL={lost:"t",big:"g",world:"d",sweat:"t",right:"t",fast:"t",hard:"d",felt:"t",hit:"t",good:"d",sport:"t",shirt:"t",told:"d",work:"k"};
+function KIDHINT(word){
+  const w=word.toLowerCase(), out=[];
+  const e=END[w];
+  if(e){ const n=word.length;
+    if(e[0]==="t")out.push([1,"edT",n-e[1],n,KH.ed_t]);
+    else if(e[0]==="d")out.push([1,"edD",n-e[1],n,KH.ed_d]);
+    else if(e[0]==="id")out.push([1,"edI",n-e[1],n,KH.ed_id]);
+    else if(w==="says")out.push([2,"edS",0,n,"念 sez（像「賽ㄗ」），不是 say-s"]);
+    else if(e[0]==="s")out.push([3,"edS",n-e[1],n,KH.s]);
+    else if(e[0]==="z")out.push([3,"edS",n-e[1],n,KH.z]); }
+  if(TAIL[w]){const n=word.length;const k=TAIL[w].length;out.push([2,"edT",n-k,n,"最後的「"+TAIL[w]+"」要念出來，不要吞掉"]);}
+  const ti=w.indexOf("th"); if(ti>=0&&!["the","that","then","the"].includes(w)) out.push([4,"edV",ti,ti+2,KH.th]);
+  const vi=w.indexOf("v"); if(vi>=0&&["very","never","favorite","believe","gives","love","have"].includes(w)) out.push([4,"edV",vi,vi+1,KH.v]);
+  if(STRESS[w]){const [a0,a1]=STRESS[w];out.push([5,"edI",a0,a1,"「"+word.slice(a0,a1).toUpperCase()+"」要念大聲一點"]);}
+  return out.length?out:null;
+}
 // ---------- 逐句 ----------
 const FLAT=[];SCRIPT.forEach((p,pi)=>p.forEach(x=>FLAT.push({en:x[0],zh:x[1],p:pi})));
 const SECN=["開場","開場","介紹自己","與桌球相遇","認真練習","教練與隊友","面對失敗","成長","我的偶像","我的夢想","結尾"];
@@ -677,17 +718,32 @@ function stRender(){
   document.getElementById("stPos").textContent=`第 ${stI+1} / ${FLAT.length} 句`;
   document.getElementById("stStars").textContent=`⭐ ${Object.keys(stars).filter(k=>stars[k]).length} / ${FLAT.length}`;
   document.getElementById("stSec").textContent=SECN[it.p]||"";
-  const en=document.getElementById("stEn");en.innerHTML="";
+  const en=document.getElementById("stEn");en.innerHTML=""; const edList=[]; const hintWords=[];
   it.en.split(/(\s+)/).forEach(tok=>{const m=tok.match(/^([^A-Za-z]*)([A-Za-z][A-Za-z'\-]*)([^A-Za-z]*)$/);
     if(!m){en.append(tok);return;} en.append(m[1]);
-    const s=document.createElement("span");s.className="w";s.dataset.full=m[2];s.dataset.h=0;drawWord(s);
+    const s=document.createElement("span");s.className="w";s.dataset.full=m[2];s.dataset.h=0;
+    const ek=END[m[2].toLowerCase()];
+    if(ek&&["t","d","id"].includes(ek[0])){ s.append(m[2].slice(0,-ek[1])); const b=document.createElement("span");
+      b.className=ek[0]==="t"?"edT":ek[0]==="d"?"edD":"edI"; b.textContent=m[2].slice(-ek[1]); s.append(b); edList.push(m[2]); }
+    else { const kh=KIDHINT(m[2]);
+      if(kh){ const x=kh.sort((p,q)=>p[0]-q[0])[0]; s.append(m[2].slice(0,x[2])); const b=document.createElement("span");b.className=x[1];b.textContent=m[2].slice(x[2],x[3]); s.append(b,m[2].slice(x[3])); }
+      else s.textContent=m[2]; }
+    if(KIDHINT(m[2]))hintWords.push(m[2]);
     s.onclick=()=>speak(m[2],0.8); en.append(s,m[3]);});
+  const edb=document.getElementById("stEd");edb.innerHTML="";
+  const rows=[];
+  [...new Set(hintWords)].forEach(w=>{ (KIDHINT(w)||[]).forEach(x=>rows.push([w,...x])); });
+  rows.sort((p,q)=>p[1]-q[1]);
+  const shown=rows.slice(0,3);
+  if(shown.length){ edb.classList.add("show"); const hh=document.createElement("div");hh.className="eh";hh.textContent="⚠️ 這句要注意：";edb.append(hh);
+    shown.forEach(([w,pri,cls,a0,a1,txt])=>{ const r=document.createElement("div");r.className="er";
+      const ws=document.createElement("span");ws.className="ew";ws.append(w.slice(0,a0));const b=document.createElement("span");b.className=cls;b.textContent=w.slice(a0,a1);ws.append(b,w.slice(a1));
+      const t=document.createElement("span");t.className="et";t.textContent="→ "+txt;
+      const pb=document.createElement("button");pb.textContent="🔊";pb.onclick=()=>speak(w,0.55);
+      r.append(ws,t,pb);edb.append(r); }); }
+  else edb.classList.remove("show");
   document.getElementById("stZh").textContent=it.zh;
   const sb=document.getElementById("stStar");sb.classList.toggle("on",!!stars[stI]);sb.textContent=stars[stI]?"⭐ 這句練好了":"☆ 這句練好了";
-  const hard=document.getElementById("stHard");hard.innerHTML="";
-  const hw=[];DRILL.forEach(g=>g.groups.forEach(([_,ws])=>ws.forEach(p=>{const w=p.join("").toLowerCase();
-    if(new RegExp("\\b"+w.replace(/'/g,"['’]")+"\\b","i").test(it.en)&&!hw.includes(w))hw.push(w);})));
-  if(hw.length){hard.append("這句要注意：");hw.forEach(w=>{const b=document.createElement("button");b.textContent="🗣 "+w;b.onclick=()=>speak(w,0.7);hard.append(b);});}
   document.getElementById("st3").disabled=true; stAudio=null;
   document.getElementById("stMsg").textContent="先聽原音，再錄自己念一次，然後比比看。";
   document.getElementById("stPrev").disabled=stI===0; document.getElementById("stNext").disabled=stI===FLAT.length-1;
