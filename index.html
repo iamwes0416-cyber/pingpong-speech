@@ -704,10 +704,11 @@ document.getElementById("st2").onclick=async e=>{
     stRec.ondataavailable=ev=>{if(ev.data.size)stChunks.push(ev.data);};
     stRec.onstop=()=>{st.getTracks().forEach(t=>t.stop());b.classList.remove("on");b.textContent="② 重錄";
       if(stUrl)URL.revokeObjectURL(stUrl);stUrl=URL.createObjectURL(new Blob(stChunks,{type:stRec.mimeType||"audio/mp4"}));
-      stAudio=new Audio(stUrl);document.getElementById("st3").disabled=false;
+      if(!stChunks.reduce((s,c)=>s+c.size,0)){msg.textContent="⚠️ 沒有錄到聲音，請確認麥克風權限後重錄。";return;}
+      stAudio=document.createElement("audio");stAudio.setAttribute("playsinline","");stAudio.src=stUrl;document.getElementById("st3").disabled=false;
       msg.textContent="按 ③ 聽自己的，再按 ① 聽原音，比比看尾音有沒有念出來。";};
-    stRec.start();b.classList.add("on");b.textContent="⏹ 停止";msg.textContent="🎙 錄音中…念完按「停止」";
-  }catch(err){msg.textContent="沒辦法使用麥克風：請允許網頁使用麥克風。";}
+    stRec.start(250);b.classList.add("on");b.textContent="⏹ 停止";msg.textContent="🎙 錄音中…念完按「停止」";
+  }catch(err){msg.textContent="沒辦法錄音（"+(err&&err.name||"錯誤")+"）：請允許網頁使用麥克風，並用 Safari 或 Chrome 開啟。";}
 };
 document.getElementById("st3").onclick=()=>{if(stAudio){a.pause();stAudio.currentTime=0;stAudio.play().catch(()=>{});}};
 document.getElementById("stStar").onclick=()=>{stars[stI]=!stars[stI];stRender();};
@@ -729,7 +730,7 @@ async function sgStart(){
   sgChunks=[]; sgRec=null;
   if(canMic()){ try{ const st=await navigator.mediaDevices.getUserMedia({audio:true});
       sgRec=new MediaRecorder(st); sgRec.ondataavailable=ev=>{if(ev.data.size)sgChunks.push(ev.data);};
-      sgRec._st=st; sgRec.start(); }catch(e){ sgRec=null; } }
+      sgRec._st=st; sgRec.start(250); }catch(e){ sgRec=null; } }
   sgT0=Date.now(); sgTimer=setInterval(sgTick,200); sgTick();
   go.textContent="⏹ 結束"; go.classList.add("stop");
   if(!sgRec) res.textContent="（這裡無法錄音，只計時。要錄音請用 GitHub 版。）";
@@ -766,7 +767,7 @@ function makeRec(word,sentence){
   const m=document.createElement("button");m.className="m";m.textContent="▶ 聽我的";m.style.display="none";
   const k=document.createElement("button");k.className="k";k.textContent="✅ 幫我檢查";
   const msg=document.createElement("div");msg.className="msg";
-  if(!SR) k.style.display="none";
+  if(!SR){ k.onclick=()=>{msg.textContent="這個瀏覽器沒有語音辨識，無法自動檢查。iPhone 請用 Safari；電腦請用 Chrome。";}; }
   r.onclick=async()=>{
     if(mediaRec&&mediaRec.state==="recording"){ mediaRec.stop(); return; }
     if(!canMic()){ msg.textContent="這個瀏覽器不能錄音。請用 GitHub 版網址，以 Safari 或 Chrome 開啟（Claude 版不支援麥克風）。"; return; }
@@ -777,14 +778,17 @@ function makeRec(word,sentence){
       mediaRec.ondataavailable=e=>{if(e.data.size)recChunks.push(e.data);};
       mediaRec.onstop=()=>{ st.getTracks().forEach(t=>t.stop()); r.classList.remove("on"); r.textContent="🎙 重錄";
         if(recUrl)URL.revokeObjectURL(recUrl); recUrl=URL.createObjectURL(new Blob(recChunks,{type:mediaRec.mimeType||"audio/mp4"}));
-        myAudio=new Audio(recUrl); m.style.display=""; msg.textContent="錄好了！按「▶ 聽我的」，再按上面的 ▶ 聽原音，比比看哪裡不一樣。"; };
-      mediaRec.start(); r.classList.add("on"); r.textContent="⏹ 停止錄音";
+        const sz=recChunks.reduce((s,c)=>s+c.size,0);
+        if(!sz){ msg.textContent="⚠️ 沒有錄到聲音（檔案是空的）。請確認麥克風權限，再重錄一次。"; return; }
+        box.querySelectorAll("audio").forEach(x=>x.remove());
+        myAudio=document.createElement("audio"); myAudio.controls=true; myAudio.setAttribute("playsinline",""); myAudio.src=recUrl; myAudio.style.width="100%"; box.insertBefore(myAudio,msg);
+        m.style.display=""; msg.textContent="錄好了！按「▶ 聽我的」（或上面的播放條），再按例句的 ▶ 聽原音比比看。如果聲音很小，請把音量調大。"; };
+      mediaRec.start(250); r.classList.add("on"); r.textContent="⏹ 停止錄音";
       msg.textContent="錄音中…念完「"+word+"」"+(sentence?"或整句":"")+"後按停止。";
-    }catch(e){ msg.textContent="沒辦法使用麥克風：請允許網頁使用麥克風；若是在 LINE 裡打開，請改用 Safari 或 Chrome。"; }
+    }catch(e){ msg.textContent="沒辦法錄音（"+(e&&e.name||"錯誤")+"）：請允許網頁使用麥克風；若是在 LINE 裡打開，請改用 Safari 或 Chrome。"; }
   };
-  m.onclick=()=>{ if(myAudio){ myAudio.currentTime=0; myAudio.play().catch(()=>{}); } };
-  k.onclick=()=>{
-    if(!SR){return;}
+  m.onclick=()=>{ if(myAudio){ a.pause(); if(synth)synth.cancel(); myAudio.currentTime=0; myAudio.play().catch(err=>{msg.textContent="播放失敗："+err.name+"。請按上面的播放條試試。";}); } };
+  if(SR) k.onclick=()=>{
     if(synth)synth.cancel(); a.pause();
     const rec=new SR(); rec.lang="en-US"; rec.interimResults=false; rec.maxAlternatives=3;
     msg.textContent="🎧 請念「"+word+"」…";
