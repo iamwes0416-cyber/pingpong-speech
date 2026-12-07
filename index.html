@@ -84,6 +84,8 @@ body.nocue .cue{display:none}
 .legend{margin-top:5px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .legend .end{font-size:.8rem;padding:1px 6px}
 body.noend .legend{display:none}
+body.noend .tip{display:none}
+body.noend .w.has{border-bottom:0}
 .w.masked{color:#b9b2a5;letter-spacing:1px}
 .w.revealed{background:#fff1c9}
 .masks{display:flex;gap:4px}
@@ -99,12 +101,81 @@ body.noend .legend{display:none}
  .legend{margin-top:0;gap:4px;font-size:.75rem}
  .legend .end{font-size:.72rem;padding:0 4px}
 }
+
+.tabs{display:flex;justify-content:center;gap:8px;margin-top:10px}
+.tabs button{padding:6px 16px;background:rgba(255,255,255,.25);color:#fff;font-weight:800;font-size:.95rem}
+.tabs button.on{background:#fff;color:#e4572e}
+#drillView{max-width:760px;margin:0 auto;padding:12px 12px 120px}
+.dtop{font-size:.88rem;color:#285a70;background:#eef6fa;border-radius:10px;padding:8px 12px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.slowsw{background:#fff;border-radius:999px;padding:3px 10px;cursor:pointer;white-space:nowrap}
+.dg{background:#fff;border-radius:14px;padding:12px 14px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.dg h3{margin:0 0 4px;font-size:1.05rem}
+.dg .how{font-size:.86rem;color:#555;margin-bottom:8px;line-height:1.5}
+.dg .sub{font-size:.8rem;font-weight:800;margin:8px 0 4px;color:#7a5a00}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:6px 12px;background:#f3efe7;font-size:1.02rem;font-weight:700;color:#2b2b3a;border-radius:999px}
+.chip b{color:#e4572e}
+.chip.act{background:#ffd666}
+.ex{margin-top:8px;font-size:.9rem;color:#444;display:none;align-items:center;gap:6px;background:#fff8e6;border-radius:8px;padding:6px 8px}
+.ex.show{display:flex}
+.ex{flex-wrap:wrap}
+.rec{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px;padding-top:6px;border-top:1px dashed #e6d7b0}
+.rec button{width:auto!important;height:auto!important;padding:6px 12px;border-radius:999px;font-size:.85rem!important;font-weight:700}
+.rec .r{background:#c62828;color:#fff}.rec .r.on{animation:blink 1s infinite}
+.rec .m{background:#555;color:#fff}.rec .k{background:#1d8a4a;color:#fff}
+.rec .msg{flex-basis:100%;font-size:.88rem;color:#333}
+@keyframes blink{50%{opacity:.5}}
+.ex .exs{line-height:1.6;font-size:1rem}
+.exw{cursor:pointer;border-radius:4px}.exw:hover,.exw:active{background:#ffd666}
+.ex button{flex:none;width:28px;height:28px;background:#e4572e;color:#fff;font-size:.75rem}
+@media (max-width:600px){.tabs button{padding:5px 12px;font-size:.85rem}.chip{font-size:.95rem;padding:5px 10px}.dg{padding:10px}}
+
+.tabs{gap:6px}
+.view{max-width:760px;margin:0 auto;padding:12px 12px 120px}
+.stTop{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;color:#555;margin-bottom:8px;flex-wrap:wrap}
+.stCard{background:#fff;border-radius:18px;padding:18px 16px;box-shadow:0 2px 8px rgba(0,0,0,.07);text-align:center;min-height:200px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.stSec{font-size:.85rem;color:#b5401c;font-weight:800}
+.stEn{font-size:1.65rem;line-height:1.45;font-weight:700}
+.stZh{font-size:1rem;color:var(--muted)}
+.stStar{align-self:center;padding:6px 14px;background:#f3efe7;font-weight:800}
+.stStar.on{background:#ffd666}
+.stBtns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px}
+.stBtns button{padding:16px 4px;font-size:1.02rem;font-weight:800;color:#fff;border-radius:16px}
+.b1{background:#e4572e}.b2{background:#c62828}.b3{background:#2e86ab}
+.stBtns button:disabled{opacity:.35}
+.b2.on{animation:blink 1s infinite}
+.stMsg{text-align:center;font-size:.9rem;color:#555;margin:10px 0;min-height:1.3em}
+.stNav{display:flex;justify-content:space-between;gap:8px}
+.stNav button{flex:1;padding:12px;background:#f3efe7;font-weight:800;font-size:1rem;border-radius:14px}
+.sgCard{background:#fff;border-radius:18px;padding:20px 16px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.07)}
+.sgTitle{font-size:1.3rem;font-weight:800}
+.sgHint{font-size:.9rem;color:#666;margin:6px 0 10px;line-height:1.5}
+.sgTime{font-size:4rem;font-weight:800;font-variant-numeric:tabular-nums;color:#2b2b3a}
+.sgBar{position:relative;height:14px;background:#eee;border-radius:999px;overflow:hidden;margin:6px 4px 2px}
+#sgFill{height:100%;width:0;background:#f3a712;transition:width .3s}
+.sgBar .m3,.sgBar .m4{position:absolute;top:0;bottom:0;width:2px;background:#1d8a4a}
+.sgBar .m3{left:60%}.sgBar .m4{left:80%}
+.sgScale{position:relative;height:16px;font-size:.72rem;color:#888}
+.sgScale span{position:absolute}.sgScale span:nth-child(1){left:4px}.sgScale span:nth-child(2){left:60%;transform:translateX(-50%)}.sgScale span:nth-child(3){left:80%;transform:translateX(-50%)}
+.sgGo{margin-top:12px;padding:14px 40px;font-size:1.2rem;font-weight:800;background:#1d8a4a;color:#fff}
+.sgGo.stop{background:#c62828}
+.sgRes{margin-top:12px;font-size:1.05rem;font-weight:700;line-height:1.6}
+.sgRes audio{width:100%;margin-top:8px}
+.sgScript{text-align:left;margin-top:10px;font-size:.92rem;line-height:1.55;max-height:40vh;overflow:auto;background:#faf6ee;border-radius:10px;padding:10px}
+.sgHist{margin-top:12px;font-size:.9rem}
+.sgHist div{background:#fff;border-radius:10px;padding:8px 12px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sgHist audio{height:32px;max-width:60%}
+@media (max-width:600px){.tabs button{padding:5px 9px;font-size:.8rem}.stEn{font-size:1.35rem}.sgTime{font-size:3.2rem}}
+.stHard{text-align:center;margin-top:8px;font-size:.88rem;color:#7a5a00}
+.stHard button{padding:3px 10px;margin:2px;background:#fff1c9;font-weight:700;font-size:.9rem}
+header p{font-size:.8rem}
 </style>
 </head>
-<body>
+<body class="noend nocue">
 <header>
   <h1>🏓 My Table Tennis Dream</h1>
-  <p>英語演講練習｜點單字聽發音、看中文</p>
+  <p>練習順序：① 聽熟 → ② 一句一句跟念錄音 → ③ 練難念的字 → ④ 計時上台</p>
+  <div class="tabs"><button id="tabScript" class="on">① 聽全文</button><button id="tabStep">② 逐句練</button><button id="tabDrill">③ 咬字</button><button id="tabStage">④ 上台</button></div>
 </header>
 
 <div class="player">
@@ -117,17 +188,17 @@ body.noend .legend{display:none}
   <div class="row r2">
     <span class="sels">
       <label class="sel">🐢<select id="speedSel"><option value="0.6">0.6×</option><option value="0.75">0.75×</option><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.15">1.15×</option></select></label>
-      <label class="sel">🙈<select id="maskSel"><option value="0" selected>不遮</option><option value="1">遮一半</option><option value="2">首字母</option><option value="3">全遮</option></select></label>
     </span>
     <span style="display:flex;gap:6px"><button id="loop" class="loopbtn">🔁 關</button><button id="gear" class="ic" aria-label="設定">⚙️</button></span>
   </div>
 
   <div class="row toggles" id="settings">
-    <label><input type="checkbox" id="tzh" checked> 中文</label>
-    <label><input type="checkbox" id="tcue" checked> 動作</label>
+    <label><input type="checkbox" id="tzh" checked> 中文翻譯</label>
+    <label><input type="checkbox" id="tcue"> 動作提示</label>
     <label><input type="checkbox" id="tfollow" checked> 自動捲動</label>
-    <label><input type="checkbox" id="tend" checked> 結尾標色</label>
-    <button id="calStart" class="pill">🎯 校正</button>
+    <label><input type="checkbox" id="tend"> 結尾標色</label>
+    <label class="sel">🙈 遮字<select id="maskSel"><option value="0" selected>不遮</option><option value="1">遮一半</option><option value="2">首字母</option><option value="3">全遮</option></select></label>
+    <button id="calStart" class="pill" style="display:none">🎯 校正</button>
   </div>
 </div>
 
@@ -137,6 +208,42 @@ body.noend .legend{display:none}
     <div class="legend" id="legend">結尾：<b class="end e-t">-ed /t/</b> <b class="end e-d">-ed /d/</b> <b class="end e-id">-ed /ɪd/</b> <b class="end e-s">-s /s/</b> <b class="end e-z">-s /z/</b></div></div>
   <div id="script"></div>
 </main>
+
+<section id="stepView" class="view" style="display:none">
+  <div class="stTop"><span id="stPos">第 1 / 43 句</span><span id="stStars">⭐ 0 / 43</span>
+    <label class="slowsw"><input type="checkbox" id="stSlow"> 🐢 慢速</label></div>
+  <div class="stCard"><div id="stSec" class="stSec"></div><div id="stEn" class="stEn"></div><div id="stZh" class="stZh"></div>
+    <button id="stStar" class="stStar">☆ 這句練好了</button></div>
+  <div class="stBtns">
+    <button id="st1" class="b1">① 聽原音</button>
+    <button id="st2" class="b2">② 錄我的</button>
+    <button id="st3" class="b3" disabled>③ 聽我的</button>
+  </div>
+  <div id="stHard" class="stHard"></div>
+  <div id="stMsg" class="stMsg">先聽原音，再錄自己念一次，然後比比看。</div>
+  <div class="stNav"><button id="stPrev">◀ 上一句</button><button id="stNext">下一句 ▶</button></div>
+</section>
+
+<section id="stageView" class="view" style="display:none">
+  <div class="sgCard">
+    <div class="sgTitle">上台模擬</div>
+    <div class="sgHint">像真的比賽一樣，從 "Good morning" 講到 "Thank you"。<br>按開始後會計時並錄音，講完按結束。</div>
+    <div id="sgTime" class="sgTime">0:00</div>
+    <div id="sgBar" class="sgBar"><div id="sgFill"></div><span class="m3"></span><span class="m4"></span></div>
+    <div class="sgScale"><span>0</span><span>3:00</span><span>4:00</span></div>
+    <button id="sgGo" class="sgGo">▶ 開始</button>
+    <div id="sgRes" class="sgRes"></div>
+    <label class="slowsw" style="margin-top:10px;display:inline-flex"><input type="checkbox" id="sgPeek"> 👀 忘詞時偷看講稿</label>
+    <div id="sgScript" class="sgScript" style="display:none"></div>
+  </div>
+  <div id="sgHist" class="sgHist"></div>
+</section>
+
+<section id="drillView" style="display:none">
+  <div class="dtop">點字聽發音，下方可以聽例句、錄自己的聲音比較，或請電腦檢查（錄音和檢查要用 GitHub 版）。
+    <label class="slowsw"><input type="checkbox" id="dslow"> 🐢 慢速</label></div>
+  <div id="drillBox"></div>
+</section>
 
 <div id="cal" style="display:none;position:fixed;inset:auto 0 0 0;background:#2b2b3a;color:#fff;padding:14px;z-index:20;text-align:center">
   <div id="calMsg" style="font-size:1rem;margin-bottom:8px"></div>
@@ -162,7 +269,7 @@ body.noend .legend{display:none}
   <div class="note" id="pnote"></div>
 </div>
 
-<audio id="audio" src="speech.mp3" preload="metadata"></audio>
+<audio id="audio" src="speech.mp3" preload="auto" playsinline></audio>
 
 <script>
 const SCRIPT = [
@@ -298,7 +405,7 @@ function drawWord(s){
     const b=document.createElement("b");b.className="end e-"+e[0];b.textContent=full.slice(-e[1]);s.append(b);
   } else s.textContent=full;
 }
-let showEnd=true;
+let showEnd=false;
 function redrawAll(){document.querySelectorAll(".w").forEach(drawWord);}
 // ---------- render ----------
 const box = document.getElementById("script");
@@ -403,7 +510,13 @@ function playSeg(s,e,r,btn){
       if(a.currentTime>=segEnd){ if(loopMode==="line"&&!isWord){ a.pause(); setTimeout(()=>{ if(segEnd===null)return; a.currentTime=s; a.play().catch(()=>{}); raf=requestAnimationFrame(tick); },700); return; } a.pause();clearSeg();return; }
       if(a.paused&&!loopWait){clearSeg();return;} raf=requestAnimationFrame(tick); };
     raf=requestAnimationFrame(tick); };
-  if(a.readyState>=1) go(); else { a.addEventListener("loadedmetadata",go,{once:true}); a.load(); }
+  if(a.readyState>=1) go();
+  else { // iOS：必須在點擊當下就呼叫 play()，載入後再跳到該句
+    a.muted=true; const p=a.play(); 
+    const seekGo=()=>{ a.pause(); a.muted=false; go(); };
+    if(p&&p.then) p.then(()=>{ if(a.readyState>=1) seekGo(); else a.addEventListener("loadedmetadata",seekGo,{once:true}); }).catch(()=>{ a.muted=false; a.addEventListener("loadedmetadata",go,{once:true}); a.load(); });
+    else a.addEventListener("loadedmetadata",seekGo,{once:true});
+  }
 }
 play.onclick=()=>{ if(synth)synth.cancel(); if(segEnd!==null){clearSeg();a.pause();} if(a.paused){a.play().catch(()=>{});}else a.pause(); };
 a.onplay=()=>play.textContent="❚❚"; a.onpause=()=>play.textContent="▶";
@@ -478,6 +591,218 @@ document.getElementById("tend").onchange=e=>{showEnd=e.target.checked; document.
 document.getElementById("gear").onclick=()=>document.getElementById("settings").classList.toggle("open");
 document.getElementById("tzh").onchange=e=>document.body.classList.toggle("nozh",!e.target.checked);
 document.getElementById("tcue").onchange=e=>document.body.classList.toggle("nocue",!e.target.checked);
+
+// ---------- 咬字練習 ----------
+const DRILL=[
+ {t:"1. 尾音不要吞掉",how:"最後一個音要念出來，先念得誇張一點：los-T、bi-G、wor-LD。",
+  groups:[["",[["los","t"],["bi","g"],["worl","d"],["swea","t"]]]]},
+ {t:"2. -ed 結尾",how:"missed、laughed 結尾是輕輕的 /t/（不是「得」）；wanted、excited 要多一拍「依得」。",
+  groups:[["",[["miss","ed"],["laugh","ed"],["practic","ed"],["want","ed"],["excit","ed"]]]]},
+ {t:"3. -s 結尾",how:"says 念 /sɛz/，不是 say-s；legs、balls 結尾是震動的 /z/。",
+  groups:[["",[["say","s"],["leg","s"],["ball","s"],["teammate","s"]]]]},
+ {t:"4. th",how:"舌頭輕放在上下牙齒中間吐氣，不要念成 sank you、dat's。",
+  groups:[["",[["","th","ank"],["","th","ought"],["toge","th","er"],["brea","th"]]]]},
+ {t:"5. v",how:"上排牙齒輕咬下唇，喉嚨震動；不要念成 wery、neber。",
+  groups:[["",[["","v","ery"],["ne","v","er"],["fa","v","orite"],["belie","v","e"]]]]},
+ {t:"6. 長字重音",how:"紅色念重、念長，其他輕輕帶過。",
+  groups:[["",[["","CHAM","pion"],["","U","niform"],["o","LYM","pics"],["ex","CI","ted"]]]]}
+];
+const ALLLINES=SCRIPT.flat().map(x=>x[0]);
+function findLine(w){ const re=new RegExp("\\b"+w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&").replace(/'/g,"['’]")+"\\b","i");
+  return ALLLINES.findIndex(l=>re.test(l)); }
+function chipWord(parts){ // parts: [pre,hi,post] / [pre,hi] / [whole]
+  return parts.join("").replace(/^([A-Z]+)/,m=>m).toString(); }
+const dbox=document.getElementById("drillBox");
+DRILL.forEach(g=>{
+  const card=document.createElement("div");card.className="dg";
+  card.innerHTML=`<h3>${g.t}</h3><div class="how">${g.how}</div>`;
+  const ex=document.createElement("div");ex.className="ex";
+  g.groups.forEach(([sub,words])=>{
+    if(sub){const s=document.createElement("div");s.className="sub";s.textContent=sub;card.append(s);}
+    const c=document.createElement("div");c.className="chips";
+    words.forEach(p=>{
+      const b=document.createElement("button");b.className="chip";
+      if(p.length===1) b.textContent=p[0];
+      else { b.append(p[0]); const em=document.createElement("b"); em.textContent=p[1]; b.append(em); if(p[2])b.append(p[2]); }
+      const word=p.join("");
+      const say=(g.t.startsWith("6")?word.toLowerCase():word);
+      b.onclick=()=>{
+        document.querySelectorAll(".chip.act").forEach(x=>x.classList.remove("act")); b.classList.add("act");
+        speak(say, document.getElementById("dslow").checked?0.45:0.8);
+        const li=findLine(say);
+        if(li>=0){ ex.innerHTML=""; const pb=document.createElement("button");pb.textContent="▶";pb.title="聽講稿錄音";
+          pb.onclick=()=>playSeg(TIMING[li][0],TIMING[li][1],document.getElementById("dslow").checked?0.75:speed,pb);
+          const tb=document.createElement("button");tb.textContent="🔊";tb.title="電腦語音念整句";tb.style.background="#2e86ab";
+          tb.onclick=()=>{ if(segEnd!==null){a.pause();clearSeg();} speak(ALLLINES[li].replace(/"/g,""), document.getElementById("dslow").checked?0.55:0.85, tb); };
+          const sp=document.createElement("span");sp.className="exs";
+          ALLLINES[li].split(/(\s+)/).forEach(tok=>{ const m=tok.match(/^([^A-Za-z]*)([A-Za-z][A-Za-z'\-]*)([^A-Za-z]*)$/);
+            if(!m){sp.append(tok);return;} sp.append(m[1]); const w=document.createElement("span");w.className="exw";w.textContent=m[2];
+            w.onclick=()=>speak(m[2],document.getElementById("dslow").checked?0.45:0.8); sp.append(w,m[3]); });
+          ex.append(pb,tb,sp);ex.classList.add("show"); }
+        else { ex.innerHTML=""; ex.classList.add("show"); }
+        ex.append(makeRec(say, li>=0?ALLLINES[li]:null));
+      };
+      c.append(b);
+    });
+    card.append(c);
+  });
+  card.append(ex);dbox.append(card);
+});
+
+const VIEWS={script:"tabScript",step:"tabStep",drill:"tabDrill",stage:"tabStage"};
+function showTab(v){
+  if(v===true)v="drill"; if(v===false||!v)v="script";
+  a.pause(); if(synth)synth.cancel(); if(segEnd!==null)clearSeg();
+  for(const k in VIEWS)document.getElementById(VIEWS[k]).classList.toggle("on",k===v);
+  document.querySelector("main").style.display=v==="script"?"":"none";
+  document.querySelector(".player").style.display=v==="script"?"":"none";
+  document.getElementById("drillView").style.display=v==="drill"?"":"none";
+  document.getElementById("stepView").style.display=v==="step"?"":"none";
+  document.getElementById("stageView").style.display=v==="stage"?"":"none";
+  try{ if(v==="script") history.replaceState(null,"",location.pathname+location.search); else location.hash=v; }catch(e){}
+  if(v==="step")stRender();
+  window.scrollTo(0,0);
+}
+for(const k in VIEWS)document.getElementById(VIEWS[k]).onclick=()=>showTab(k);
+
+// ---------- 逐句 ----------
+const FLAT=[];SCRIPT.forEach((p,pi)=>p.forEach(x=>FLAT.push({en:x[0],zh:x[1],p:pi})));
+const SECN=["開場","開場","介紹自己","與桌球相遇","認真練習","教練與隊友","面對失敗","成長","我的偶像","我的夢想","結尾"];
+let stI=0, stars={};
+try{stars=JSON.parse(localStorage.getItem("ttd_stars")||"{}");stI=+(localStorage.getItem("ttd_stI")||0)||0;}catch(e){}
+let stRec=null,stChunks=[],stAudio=null,stUrl=null;
+function stSave(){try{localStorage.setItem("ttd_stars",JSON.stringify(stars));localStorage.setItem("ttd_stI",stI);}catch(e){}}
+function stRender(){
+  const it=FLAT[stI];
+  document.getElementById("stPos").textContent=`第 ${stI+1} / ${FLAT.length} 句`;
+  document.getElementById("stStars").textContent=`⭐ ${Object.keys(stars).filter(k=>stars[k]).length} / ${FLAT.length}`;
+  document.getElementById("stSec").textContent=SECN[it.p]||"";
+  const en=document.getElementById("stEn");en.innerHTML="";
+  it.en.split(/(\s+)/).forEach(tok=>{const m=tok.match(/^([^A-Za-z]*)([A-Za-z][A-Za-z'\-]*)([^A-Za-z]*)$/);
+    if(!m){en.append(tok);return;} en.append(m[1]);
+    const s=document.createElement("span");s.className="w";s.dataset.full=m[2];s.dataset.h=0;drawWord(s);
+    s.onclick=()=>speak(m[2],0.8); en.append(s,m[3]);});
+  document.getElementById("stZh").textContent=it.zh;
+  const sb=document.getElementById("stStar");sb.classList.toggle("on",!!stars[stI]);sb.textContent=stars[stI]?"⭐ 這句練好了":"☆ 這句練好了";
+  const hard=document.getElementById("stHard");hard.innerHTML="";
+  const hw=[];DRILL.forEach(g=>g.groups.forEach(([_,ws])=>ws.forEach(p=>{const w=p.join("").toLowerCase();
+    if(new RegExp("\\b"+w.replace(/'/g,"['’]")+"\\b","i").test(it.en)&&!hw.includes(w))hw.push(w);})));
+  if(hw.length){hard.append("這句要注意：");hw.forEach(w=>{const b=document.createElement("button");b.textContent="🗣 "+w;b.onclick=()=>speak(w,0.7);hard.append(b);});}
+  document.getElementById("st3").disabled=true; stAudio=null;
+  document.getElementById("stMsg").textContent="先聽原音，再錄自己念一次，然後比比看。";
+  document.getElementById("stPrev").disabled=stI===0; document.getElementById("stNext").disabled=stI===FLAT.length-1;
+  stSave();
+}
+document.getElementById("st1").onclick=e=>{const t=TIMING[stI];playSeg(t[0],t[1],document.getElementById("stSlow").checked?0.75:1,e.currentTarget);};
+document.getElementById("st2").onclick=async e=>{
+  const b=e.currentTarget,msg=document.getElementById("stMsg");
+  if(stRec&&stRec.state==="recording"){stRec.stop();return;}
+  if(!canMic()){msg.textContent="這裡不能錄音：請用 GitHub 版網址，以 Safari 或 Chrome 開啟。";return;}
+  try{ a.pause(); if(synth)synth.cancel();
+    const st=await navigator.mediaDevices.getUserMedia({audio:true});
+    stChunks=[];stRec=new MediaRecorder(st);
+    stRec.ondataavailable=ev=>{if(ev.data.size)stChunks.push(ev.data);};
+    stRec.onstop=()=>{st.getTracks().forEach(t=>t.stop());b.classList.remove("on");b.textContent="② 重錄";
+      if(stUrl)URL.revokeObjectURL(stUrl);stUrl=URL.createObjectURL(new Blob(stChunks,{type:stRec.mimeType||"audio/mp4"}));
+      stAudio=new Audio(stUrl);document.getElementById("st3").disabled=false;
+      msg.textContent="按 ③ 聽自己的，再按 ① 聽原音，比比看尾音有沒有念出來。";};
+    stRec.start();b.classList.add("on");b.textContent="⏹ 停止";msg.textContent="🎙 錄音中…念完按「停止」";
+  }catch(err){msg.textContent="沒辦法使用麥克風：請允許網頁使用麥克風。";}
+};
+document.getElementById("st3").onclick=()=>{if(stAudio){a.pause();stAudio.currentTime=0;stAudio.play().catch(()=>{});}};
+document.getElementById("stStar").onclick=()=>{stars[stI]=!stars[stI];stRender();};
+document.getElementById("stPrev").onclick=()=>{if(stI>0){stI--;document.getElementById("st2").textContent="② 錄我的";stRender();}};
+document.getElementById("stNext").onclick=()=>{if(stI<FLAT.length-1){stI++;document.getElementById("st2").textContent="② 錄我的";stRender();}};
+
+// ---------- 上台模擬 ----------
+let sgRec=null,sgChunks=[],sgT0=0,sgTimer=0,sgN=0;
+const sgFmt=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
+document.getElementById("sgScript").textContent=FLAT.map(x=>x.en).join("\n");
+document.getElementById("sgScript").style.whiteSpace="pre-line";
+document.getElementById("sgPeek").onchange=e=>document.getElementById("sgScript").style.display=e.target.checked?"":"none";
+function sgTick(){const s=(Date.now()-sgT0)/1000;document.getElementById("sgTime").textContent=sgFmt(s);
+  const f=document.getElementById("sgFill");f.style.width=Math.min(100,s/300*100)+"%";
+  f.style.background=s<180?"#f3a712":s<=240?"#1d8a4a":"#c62828";}
+async function sgStart(){
+  const go=document.getElementById("sgGo"),res=document.getElementById("sgRes");
+  a.pause(); if(synth)synth.cancel(); res.innerHTML="";
+  sgChunks=[]; sgRec=null;
+  if(canMic()){ try{ const st=await navigator.mediaDevices.getUserMedia({audio:true});
+      sgRec=new MediaRecorder(st); sgRec.ondataavailable=ev=>{if(ev.data.size)sgChunks.push(ev.data);};
+      sgRec._st=st; sgRec.start(); }catch(e){ sgRec=null; } }
+  sgT0=Date.now(); sgTimer=setInterval(sgTick,200); sgTick();
+  go.textContent="⏹ 結束"; go.classList.add("stop");
+  if(!sgRec) res.textContent="（這裡無法錄音，只計時。要錄音請用 GitHub 版。）";
+}
+function sgStop(){
+  const go=document.getElementById("sgGo"),res=document.getElementById("sgRes");
+  clearInterval(sgTimer); const s=(Date.now()-sgT0)/1000; sgTick();
+  go.textContent="▶ 再來一次"; go.classList.remove("stop");
+  const verdict = s<180?`⏱ ${sgFmt(s)}：還差 ${Math.ceil(180-s)} 秒到 3 分鐘，可以講慢一點、多停頓。`
+    : s<=240?`✅ ${sgFmt(s)}：時間剛好（3–4 分鐘）！` : `⚠️ ${sgFmt(s)}：超過 4 分鐘，可以講快一點。`;
+  res.innerHTML=""; const v=document.createElement("div");v.textContent=verdict;res.append(v);
+  sgN++; const row=document.createElement("div"); const lab=document.createElement("span"); lab.textContent=`第 ${sgN} 次　${sgFmt(s)}　${s<180?"⏱":s<=240?"✅":"⚠️"}`; row.append(lab);
+  const finish=url=>{ if(url){ const au=document.createElement("audio");au.controls=true;au.src=url;res.append(au);
+      const au2=document.createElement("audio");au2.controls=true;au2.src=url;row.append(au2);
+      const t=document.createElement("div");t.style.fontWeight="400";t.style.fontSize=".88rem";t.textContent="聽聽看：尾音、th、v 有沒有念清楚？哪裡講太快？";res.append(t);}
+    document.getElementById("sgHist").prepend(row); };
+  if(sgRec&&sgRec.state==="recording"){ sgRec.onstop=()=>{ sgRec._st.getTracks().forEach(t=>t.stop());
+      finish(URL.createObjectURL(new Blob(sgChunks,{type:sgRec.mimeType||"audio/mp4"}))); }; sgRec.stop(); }
+  else finish(null);
+}
+document.getElementById("sgGo").onclick=()=>{ if(document.getElementById("sgGo").classList.contains("stop")) sgStop(); else sgStart(); };
+
+{const hv=(location.hash||"").slice(1); if(VIEWS[hv]&&hv!=="script")showTab(hv);}
+
+
+// ---------- 錄音 & 檢查 ----------
+let mediaRec=null, recChunks=[], myAudio=null, recUrl=null;
+function canMic(){ return !!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder); }
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function norm(s){return s.toLowerCase().replace(/[^a-z' ]/g," ").replace(/\s+/g," ").trim();}
+function makeRec(word,sentence){
+  const box=document.createElement("div");box.className="rec";
+  const r=document.createElement("button");r.className="r";r.textContent="🎙 錄我的聲音";
+  const m=document.createElement("button");m.className="m";m.textContent="▶ 聽我的";m.style.display="none";
+  const k=document.createElement("button");k.className="k";k.textContent="✅ 幫我檢查";
+  const msg=document.createElement("div");msg.className="msg";
+  if(!SR) k.style.display="none";
+  r.onclick=async()=>{
+    if(mediaRec&&mediaRec.state==="recording"){ mediaRec.stop(); return; }
+    if(!canMic()){ msg.textContent="這個瀏覽器不能錄音。請用 GitHub 版網址，以 Safari 或 Chrome 開啟（Claude 版不支援麥克風）。"; return; }
+    try{
+      if(synth)synth.cancel(); a.pause();
+      const st=await navigator.mediaDevices.getUserMedia({audio:true});
+      recChunks=[]; mediaRec=new MediaRecorder(st);
+      mediaRec.ondataavailable=e=>{if(e.data.size)recChunks.push(e.data);};
+      mediaRec.onstop=()=>{ st.getTracks().forEach(t=>t.stop()); r.classList.remove("on"); r.textContent="🎙 重錄";
+        if(recUrl)URL.revokeObjectURL(recUrl); recUrl=URL.createObjectURL(new Blob(recChunks,{type:mediaRec.mimeType||"audio/mp4"}));
+        myAudio=new Audio(recUrl); m.style.display=""; msg.textContent="錄好了！按「▶ 聽我的」，再按上面的 ▶ 聽原音，比比看哪裡不一樣。"; };
+      mediaRec.start(); r.classList.add("on"); r.textContent="⏹ 停止錄音";
+      msg.textContent="錄音中…念完「"+word+"」"+(sentence?"或整句":"")+"後按停止。";
+    }catch(e){ msg.textContent="沒辦法使用麥克風：請允許網頁使用麥克風；若是在 LINE 裡打開，請改用 Safari 或 Chrome。"; }
+  };
+  m.onclick=()=>{ if(myAudio){ myAudio.currentTime=0; myAudio.play().catch(()=>{}); } };
+  k.onclick=()=>{
+    if(!SR){return;}
+    if(synth)synth.cancel(); a.pause();
+    const rec=new SR(); rec.lang="en-US"; rec.interimResults=false; rec.maxAlternatives=3;
+    msg.textContent="🎧 請念「"+word+"」…";
+    k.disabled=true;
+    rec.onresult=e=>{
+      const alts=[...e.results[0]].map(x=>norm(x.transcript));
+      const target=norm(word);
+      const ok=alts.some(t=>(" "+t+" ").includes(" "+target+" "));
+      msg.innerHTML="";
+      msg.append(ok?"✅ 聽到了「"+word+"」！":"🤔 電腦聽成「"+(alts[0]||"…")+"」，再試一次，注意紅色的部分。");
+    };
+    rec.onerror=ev=>{ msg.textContent= ev.error==="not-allowed"?"請允許網頁使用麥克風（GitHub 版才可以）。":"沒聽清楚，再試一次。"; };
+    rec.onend=()=>{k.disabled=false;};
+    try{rec.start();}catch(e){k.disabled=false;msg.textContent="現在無法使用語音辨識。";}
+  };
+  box.append(r,m,k,msg);
+  return box;
+}
 </script>
 </body>
 </html>
